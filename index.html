@@ -199,6 +199,8 @@ body{font-family:'Heebo',sans-serif;background:var(--bg);min-height:100vh;min-he
 .tabs::-webkit-scrollbar{display:none;}
 .tab{padding:9px 18px;border-radius:20px;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--muted);transition:all .2s;flex-shrink:0;}
 .tab.on{background:var(--accent);color:#fff;border-color:var(--accent);}
+#btabs{gap:6px;}
+#btabs .tab{padding:9px 8px;font-size:13px;flex:1 0 auto;text-align:center;justify-content:center;}
 
 /* ACTIVE JOB */
 .ajob{margin:14px 16px 0;background:var(--surface);border:2px solid var(--accent-light);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-lg);}
@@ -1100,7 +1102,6 @@ textarea.fi{resize:vertical;}
       <div class="ic refresh-btn" onclick="refreshCurrentScreen()" title="רענן" style="cursor:pointer;">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
       </div>
-      <div class="ic" onclick="toast(' 2 עדכונים')"></div>
     </div>
   </div>
 
@@ -1322,7 +1323,7 @@ textarea.fi{resize:vertical;}
   <div class="tb">
     <div class="ic" onclick="goBack()" style="color:var(--accent);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div>
     <div class="tb-title" style="display:flex;align-items:center;gap:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/><line x1="7" y1="15" x2="9" y2="15"/><line x1="11" y1="15" x2="13" y2="15"/></svg> תשלומים</div>
-    <div class="ic" onclick="toast(' דוח בקרוב')"></div>
+    <div class="ic" style="visibility:hidden;" aria-hidden="true"></div>
   </div>
 
   <!-- סיכום כספי -->
@@ -1422,7 +1423,7 @@ textarea.fi{resize:vertical;}
   <div class="tb">
     <div class="ic" onclick="goBack()" style="color:var(--accent);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div>
     <div class="logo">Truck<b>Go</b></div>
-    <div class="ic"></div>
+    <div class="ic" style="visibility:hidden;" aria-hidden="true"></div>
   </div>
 
   <div class="scr-body">
@@ -1547,7 +1548,7 @@ textarea.fi{resize:vertical;}
   <div class="tb">
     <div class="ic" onclick="goBack()" style="color:var(--accent);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div>
     <div class="logo">Truck<b>Go</b></div>
-    <div class="ic" onclick="toast(' אין התראות')"></div>
+    <div class="ic" style="visibility:hidden;" aria-hidden="true"></div>
   </div>
   <div class="ph">
     <div class="arow">
