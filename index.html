@@ -229,6 +229,18 @@ body{font-family:'Heebo',sans-serif;background:var(--bg);min-height:100vh;min-he
 .si2v{font-size:18px;font-weight:900;color:#fff;}
 .si2l{font-size:10px;color:rgba(255,255,255,0.7);}
 
+/* מחיקת חשבון */
+.del-box{padding:16px;display:flex;flex-direction:column;gap:12px;color:var(--text);}
+.del-c{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 16px;}
+.del-h{font-size:14px;font-weight:800;margin-bottom:6px;}
+.del-l{font-size:14px;line-height:1.5;color:#334155;padding:5px 0;}
+.del-m{font-size:14px;line-height:1.6;color:var(--muted);}
+.del-k{display:flex;gap:10px;font-size:14px;line-height:1.5;align-items:flex-start;cursor:pointer;}
+.del-k input{width:20px;height:20px;flex-shrink:0;accent-color:var(--accent);}
+.del-b{width:100%;padding:14px;border:none;border-radius:14px;font-size:15px;font-weight:700;font-family:'Heebo',sans-serif;cursor:pointer;}
+.del-b:disabled{opacity:.45;cursor:default;}
+.del-g{background:var(--surface);border:1px solid var(--border);color:var(--muted);}
+.del-i{width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;align-self:center;}
 .icard{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);}
 .ir{display:flex;align-items:center;padding:13px 16px;border-bottom:1px solid var(--border);gap:12px;cursor:pointer;transition:background .15s;}
 .ir:last-child{border-bottom:none;}
@@ -1544,6 +1556,61 @@ textarea.fi{resize:vertical;}
 </div>
 
 <!--  S8: PROFILE  -->
+<!-- מחיקת חשבון -->
+<div class="scr" id="s-delete">
+  <div class="tb" id="del-top">
+    <div class="ic" onclick="go('s-profile')" style="color:var(--accent);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div>
+    <div class="tb-title">מחיקת חשבון</div>
+    <div class="ic" style="visibility:hidden;" aria-hidden="true"></div>
+  </div>
+  <div class="scr-body">
+    <div id="del-msg" class="del-box" style="text-align:center;color:var(--muted);padding-top:60px;"></div>
+
+    <div id="del-confirm" class="del-box" style="display:none;">
+      <div class="del-m">המחיקה היא סופית. אי אפשר לשחזר את החשבון.</div>
+      <div class="del-c">
+        <div class="del-h" style="color:var(--red);">מה יימחק</div>
+        <div class="del-l">האפשרות להתחבר לחשבון</div>
+        <div class="del-l">הפרופיל: טלפון, מייל ומספר רישיון</div>
+        <div class="del-l">פרטי חשבון הבנק</div>
+        <div class="del-l">המסמכים שהעלית</div>
+        <div class="del-l">הביקורות שכתבת ושנכתבו עליך</div>
+      </div>
+      <div class="del-c">
+        <div class="del-h">מה יישמר</div>
+        <div class="del-l">הובלות שהושלמו: מסלול, תאריכים, סכומים ושמות הצדדים</div>
+        <div class="del-l">תשלומים, עמלות וחשבוניות</div>
+        <div class="del-l">שם, חברה ות"ז או ח"פ, לצורך החשבוניות, רק אם היו הובלות</div>
+        <div class="del-m" style="font-size:13px;margin-top:4px;">המידע נשמר לתקופה הנדרשת לפי דין.</div>
+      </div>
+      <div>
+        <div class="del-h">סיסמה לאימות</div>
+        <input id="del-pw" class="fi" type="password" autocomplete="current-password" placeholder="הקלד את הסיסמה שלך" style="margin:0;" oninput="delUpdateBtn()">
+      </div>
+      <label class="del-k"><input id="del-ok" type="checkbox" onchange="delUpdateBtn()"><span>הבנתי מה יימחק ומה יישמר, ואני רוצה למחוק את החשבון</span></label>
+      <div id="del-err" style="display:none;color:var(--red);font-size:14px;font-weight:700;"></div>
+      <button id="del-btn" class="del-b" style="background:var(--red);color:#fff;" onclick="doDeleteAccount()" disabled>מחק את החשבון שלי</button>
+      <button id="del-cancel" class="del-b del-g" onclick="go('s-profile')">ביטול</button>
+    </div>
+
+    <div id="del-open" class="del-box" style="display:none;padding-top:30px;">
+      <div class="del-i" style="background:var(--amber-bg);color:var(--amber);"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg></div>
+      <div style="text-align:center;font-size:20px;font-weight:800;">עוד אי אפשר למחוק את החשבון</div>
+      <div class="del-m" style="text-align:center;">יש בחשבון דברים פתוחים. אחרי שהם ייסגרו, אפשר יהיה למחוק אותו.</div>
+      <div id="del-open-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+      <button class="del-b" style="background:var(--accent);color:#fff;" onclick="goBack()">מעבר להובלות שלי</button>
+      <button class="del-b del-g" onclick="openSupportEmail()">פנייה לתמיכה</button>
+    </div>
+
+    <div id="del-done" class="del-box" style="display:none;min-height:100%;align-items:center;justify-content:center;text-align:center;padding:30px;">
+      <div class="del-i" style="background:var(--green-bg);color:var(--green);"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <div style="font-size:22px;font-weight:800;">החשבון נמחק</div>
+      <div class="del-m" style="font-size:15px;">התנתקת מהאפליקציה, ולא ניתן יותר להתחבר עם החשבון הזה.</div>
+      <button class="del-b" style="background:var(--accent);color:#fff;margin-top:14px;" onclick="go('s-login')">חזרה למסך הכניסה</button>
+    </div>
+  </div>
+</div>
+
 <div class="scr" id="s-profile">
   <div class="tb">
     <div class="ic" onclick="goBack()" style="color:var(--accent);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div>
@@ -1605,7 +1672,7 @@ textarea.fi{resize:vertical;}
     <div class="icard">
       <div class="ir" onclick="openChangePassword()"><div class="iii"></div><div class="ic2"><div class="iv">שינוי סיסמה</div></div><span style="color:var(--muted)">←</span></div>
       <div class="ir" onclick="openSupportEmail()"><div class="iii"></div><div class="ic2"><div class="iv">תמיכה</div><div class="il" style="margin-top:2px;">SupportTruckgo@gmail.com</div></div><span style="color:var(--muted)">←</span></div>
-      <div class="ir" onclick="window.location.href='delete-account.html'"><div class="iii"></div><div class="ic2"><div class="iv" style="color:var(--red)">מחיקת חשבון</div></div><span style="color:var(--muted)">←</span></div>
+      <div class="ir" onclick="openDeleteAccount()"><div class="iii"></div><div class="ic2"><div class="iv" style="color:var(--red)">מחיקת חשבון</div></div><span style="color:var(--muted)">←</span></div>
       <div class="ir" onclick="fbLogout()"><div class="iii"></div><div class="ic2"><div class="iv" style="color:var(--red)">התנתקות</div></div><span style="color:var(--muted)">←</span></div>
     </div>
   </div>
@@ -4280,6 +4347,123 @@ window.fbLogout = async function(silent = false) {
   localStorage.removeItem('truckgo_role');
   go('s-login');
   toast(' התנתקת');
+};
+
+//  DELETE ACCOUNT
+const DELETE_ACCOUNT_URL = 'https://delete-account-763417873532.europe-west1.run.app';
+
+function delShow(part, msg) {
+  ['msg', 'confirm', 'open', 'done'].forEach(p => {
+    document.getElementById('del-' + p).style.display = p === part ? 'flex' : 'none';
+  });
+  document.getElementById('del-top').style.display = part === 'done' ? 'none' : 'flex';
+  if (part === 'msg') document.getElementById('del-msg').textContent = msg;
+}
+
+function delError(msg) {
+  const el = document.getElementById('del-err');
+  el.textContent = msg;
+  el.style.display = msg ? 'block' : 'none';
+}
+
+window.delUpdateBtn = function() {
+  document.getElementById('del-btn').disabled =
+    !document.getElementById('del-pw').value || !document.getElementById('del-ok').checked;
+};
+
+async function delCall(body, fresh) {
+  const idToken = await auth.currentUser.getIdToken(fresh === true);
+  const res = await fetch(DELETE_ACCOUNT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + idToken },
+    body: JSON.stringify(body)
+  });
+  const data = await res.json().catch(() => ({}));
+  return { ok: res.ok, error: data.error || '', open: data.open || [] };
+}
+
+function delRenderOpen(items) {
+  const text = {
+    order:    { brk: ['הזמנה שפרסמת', 'ממתינה', 'אפשר לבטל אותה במסך ההובלות.'] },
+    approval: { brk: ['בקשה של נהג', 'ממתינה לך', 'צריך לאשר או לדחות את הבקשה.'],
+                drv: ['הובלה שביקשת', 'ממתינה', 'צריך לחכות לתשובה של עמיל המכס.'] },
+    shipment: { brk: ['הובלה פעילה', 'פעילה', 'צריך להשלים את ההובלה ולאשר קבלה.'],
+                drv: ['הובלה פעילה', 'פעילה', 'צריך להשלים את ההובלה.'] },
+    payment:  { brk: ['תשלום שלא נסגר', 'פתוח', 'צריך להשלים את התשלום.'],
+                drv: ['תשלום שמגיע לך', 'פתוח', 'אפשר יהיה למחוק אחרי שהתשלום יועבר אליך.'] }
+  };
+  document.getElementById('del-open-list').innerHTML = items.map(i => {
+    const kind = text[i.type] || text.shipment;
+    const t = (i.side === 'driver' ? kind.drv : kind.brk) || kind.brk;
+    const route = i.from && i.to ? esc(i.from) + ' ← ' + esc(i.to) : '';
+    const num = i.orderNumber ? 'הובלה <bdi>' + esc(i.orderNumber) + '</bdi>' : '';
+    return `<div class="del-c">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><b>${t[0]}</b><div class="del-m">${[route, num].filter(Boolean).join('<br>')}</div></div>
+        <span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:12px;background:var(--amber-bg);color:#92400e;white-space:nowrap;">${t[1]}</span>
+      </div>
+      <div class="del-l" style="padding-bottom:0;">${t[2]}</div>
+    </div>`;
+  }).join('');
+}
+
+window.openDeleteAccount = async function() {
+  document.getElementById('del-pw').value = '';
+  document.getElementById('del-ok').checked = false;
+  delError('');
+  delUpdateBtn();
+  delShow('msg', 'בודק את החשבון...');
+  go('s-delete');
+  try {
+    const r = await delCall({ action: 'check' });
+    if (r.error === 'admin_account') { delShow('msg', 'אי אפשר למחוק את חשבון המנהל.'); return; }
+    if (!r.ok) throw new Error(r.error);
+    if (r.open.length) { delRenderOpen(r.open); delShow('open'); return; }
+    delShow('confirm');
+  } catch(e) {
+    console.error('openDeleteAccount:', e);
+    delShow('msg', 'לא הצלחנו לבדוק את החשבון. בדוק את החיבור לאינטרנט ונסה שוב.');
+  }
+};
+
+window.doDeleteAccount = async function() {
+  const btn = document.getElementById('del-btn');
+  const cancel = document.getElementById('del-cancel');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  cancel.disabled = true;
+  btn.textContent = 'מוחק...';
+  delError('');
+  try {
+    const { EmailAuthProvider, reauthenticateWithCredential } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
+    const user = auth.currentUser;
+    await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, document.getElementById('del-pw').value));
+    const r = await delCall({ action: 'delete', confirmed: true }, true);
+    if (r.error === 'open_items') { delRenderOpen(r.open); delShow('open'); return; }
+    if (!r.ok) throw new Error(r.error);
+
+    stopAllListeners();
+    clearNotifBadge();
+    try { await signOut(auth); } catch(e) {}
+    window.syncSentryUser(null);
+    currentUser = null;
+    window.selectedRole = null;
+    // מנקה את המידע מהמכשיר, ומשאיר רק כתובות מייל שמורות של חשבונות אחרים
+    let otherEmails = [];
+    try { otherEmails = JSON.parse(localStorage.getItem('tg_saved_emails') || '[]').filter(m => m !== user.email); } catch(e) {}
+    localStorage.clear();
+    if (otherEmails.length) localStorage.setItem('tg_saved_emails', JSON.stringify(otherEmails));
+    delShow('done');
+  } catch(e) {
+    if (e.code === 'auth/wrong-password' || e.code === 'auth/invalid-credential') delError('הסיסמה שגויה');
+    else if (e.code === 'auth/too-many-requests') delError('יותר מדי ניסיונות. נסה שוב בעוד כמה דקות.');
+    else { console.error('doDeleteAccount:', e); delError('המחיקה לא הושלמה. נסה שוב, ואם זה חוזר פנה לתמיכה.'); }
+  } finally {
+    document.getElementById('del-pw').value = '';
+    btn.textContent = 'מחק את החשבון שלי';
+    cancel.disabled = false;
+    delUpdateBtn();
+  }
 };
 
 //  VERIFY EMAIL HELPERS 
