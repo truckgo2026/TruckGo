@@ -518,11 +518,11 @@ textarea.fi{resize:vertical;}
     </div>
   </div>
 
-<!-- מודל חשבונית -->
+<!-- מודל קבלה -->
 <div class="modal-overlay" id="invoice-modal" onclick="if(event.target===this)closeInvoiceModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;align-items:center;justify-content:center;">
   <div style="background:#fff;border-radius:20px;padding:24px;width:92%;max-width:480px;max-height:90vh;overflow-y:auto;direction:rtl;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-      <div style="font-size:18px;font-weight:900;color:#1d4ed8;">חשבונית מס</div>
+      <div style="font-size:18px;font-weight:900;color:#1d4ed8;">קבלה</div>
       <button onclick="closeInvoiceModal()" style="background:none;border:none;font-size:22px;cursor:pointer;color:#64748b;">✕</button>
     </div>
     <div id="invoice-content"></div>
@@ -1623,8 +1623,8 @@ textarea.fi{resize:vertical;}
       <div class="del-c">
         <div class="del-h">מה יישמר</div>
         <div class="del-l">הובלות שהושלמו: מסלול, תאריכים, סכומים ושמות הצדדים</div>
-        <div class="del-l">תשלומים, עמלות וחשבוניות</div>
-        <div class="del-l">שם, חברה ות"ז או ח"פ, לצורך החשבוניות, רק אם היו הובלות</div>
+        <div class="del-l">תשלומים, עמלות וקבלות</div>
+        <div class="del-l">שם, חברה ות"ז או ח"פ, לצורך הקבלות, רק אם היו הובלות</div>
         <div class="del-m" style="font-size:13px;margin-top:4px;">המידע נשמר לתקופה הנדרשת לפי דין.</div>
       </div>
       <div>
@@ -5270,7 +5270,7 @@ async function renderBrokerPayments() {
   const ships = [];
   snap.forEach(d => ships.push({id: d.id, ...d.data()}));
 
-  // שמירת ההובלות למפה גלובלית, כדי שנוכל לצפות בחשבונית שנשלחה בפועל
+  // שמירת ההובלות למפה גלובלית, כדי שנוכל לצפות בקבלה שנשלחה בפועל
   window._brokerShipmentsMap = {};
   ships.forEach(d => { window._brokerShipmentsMap[d.id] = d; });
 
@@ -5378,7 +5378,7 @@ async function renderBrokerPayments() {
       brokerConfirmedAt ? {dot:'#1d4ed8', label:'עמיל ונהג אישרו', time: fmtDate(brokerConfirmedAt)} : null,
       driverDeliveredAt ? {dot:'#1d4ed8', label:'נהג אישר מסירה', time: fmtDate(driverDeliveredAt)} : null,
       isPaid && confirmedAt ? {dot:'#16a34a', label:'תשלום התקבל', time: fmtDate(confirmedAt)} : null,
-      isPaid ? {dot:'#16a34a', label:'חשבונית נשלחה לעמיל', time: ''} : null,
+      isPaid ? {dot:'#16a34a', label:'קבלה נשלחה לעמיל', time: ''} : null,
     ].filter(Boolean);
 
     return `
@@ -5434,10 +5434,10 @@ async function renderBrokerPayments() {
         style="width:100%;padding:14px;background:#16a34a;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">
         ✓ אישרתי קבלת ₪${brokerPays.toLocaleString()} מהעמיל
       </button>` : `
-      <div style="text-align:center;font-size:13px;color:#16a34a;font-weight:700;margin-bottom:8px;">✓ חשבונית נשלחה לעמיל</div>
+      <div style="text-align:center;font-size:13px;color:#16a34a;font-weight:700;margin-bottom:8px;">✓ קבלה נשלחה לעמיל</div>
       <button onclick="viewSentInvoiceFromBroker('${d.id}')"
         style="width:100%;padding:12px;background:#eff6ff;color:#1d4ed8;border:1.5px solid #1d4ed8;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">
-        📄 צפה בחשבונית שנשלחה
+        📄 צפה בקבלה שנשלחה
       </button>`}
     </div>`;
   }).join('');
@@ -5450,7 +5450,7 @@ window.setBrokerFilter = function(f) {
   renderBrokerPayments();
 };
 
-// צפייה באדמין בחשבונית שנשלחה בפועל לעמיל (משתמש במודל החשבונית הקיים)
+// צפייה באדמין בקבלה שנשלחה בפועל לעמיל (משתמש במודל הקבלה הקיים)
 window.viewSentInvoiceFromBroker = function(shipId) {
   const d = window._brokerShipmentsMap && window._brokerShipmentsMap[shipId];
   if (!d) { toast('לא נמצאו פרטי ההובלה'); return; }
@@ -5468,7 +5468,7 @@ window.confirmBrokerPayment = async function(shipId, brokerName, brokerEmail, am
         <div style="font-size:32px;margin-bottom:12px;">💰</div>
         <div style="font-size:17px;font-weight:800;color:#1e293b;margin-bottom:8px;">אישור קבלת תשלום</div>
         <div style="font-size:14px;color:#64748b;margin-bottom:6px;">קיבלת ₪${Number(amount).toLocaleString()} מ${esc(brokerName)}?</div>
-        <div style="font-size:12px;color:#64748b;margin-bottom:20px;">חשבונית תישלח אוטומטית לעמיל</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:20px;">קבלה תישלח אוטומטית לעמיל</div>
         <div style="display:flex;gap:10px;">
           <button id="confirm-no" style="flex:1;padding:12px;background:#f1f5f9;color:#334155;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">ביטול</button>
           <button id="confirm-yes" style="flex:1;padding:12px;background:#16a34a;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;">אישור ✓</button>
@@ -5492,9 +5492,9 @@ window.confirmBrokerPayment = async function(shipId, brokerName, brokerEmail, am
       const ship = { id: shipId, ...shipSnap.data() };
       try {
         await sendInvoiceAuto(ship);
-        toast('✓ אושר! חשבונית נשלחה לעמיל המכס');
+        toast('✓ אושר! קבלה נשלחה לעמיל המכס');
       } catch(e) {
-        alert('שגיאה בשליחת חשבונית: ' + e.message);
+        alert('שגיאה בשליחת קבלה: ' + e.message);
         toast('אושר, אך שגיאה בשליחת מייל: ' + e.message);
       }
     }
@@ -5761,14 +5761,14 @@ window.markTransferred = async function(shipId, recipientName, netAmount) {
       window._allTransferShipments[idx].transferredAt  = { toDate: () => new Date() };
       window._allTransferShipments[idx].invoiceSent = true;
     }
-    toast('ההעברה סומנה בהצלחה! שולח חשבונית לעמיל...');
+    toast('ההעברה סומנה בהצלחה! שולח קבלה לעמיל...');
 
-    // שלח חשבונית אוטומטית לעמיל המכס
+    // שלח קבלה אוטומטית לעמיל המכס
     const ship = window._allTransferShipments.find(s => s.id === shipId);
     if (ship) {
       try {
         await sendInvoiceAuto(ship);
-        toast('החשבונית נשלחה בהצלחה לעמיל המכס!');
+        toast('הקבלה נשלחה בהצלחה לעמיל המכס!');
       } catch(e) {
         toast('ההעברה אושרה אך שגיאה בשליחת המייל: ' + e.message);
       }
@@ -5778,7 +5778,7 @@ window.markTransferred = async function(shipId, recipientName, netAmount) {
   } catch(e) { toast('שגיאה: ' + e.message); }
 };
 
-// שליחת חשבונית אוטומטית לעמיל המכס
+// שליחת קבלה אוטומטית לעמיל המכס
 async function sendInvoiceAuto(d) {
   // שלוף מייל ופרטי עמיל מ-Firestore
   let brokerEmail = d.brokerEmail || '';
@@ -5799,7 +5799,7 @@ async function sendInvoiceAuto(d) {
   const brokerPays = Math.round(amt * 1.01);
   const fee = Math.round(amt * 0.01);
   const orderNum = d.orderNumber || '—';
-  const invNum = 'INV-' + orderNum.replace(/[^A-Z0-9]/gi,'');
+  const invNum = orderNum.replace(/[^A-Z0-9]/gi,'');
   const cargoLabel = d.cargoType === 'cont' ? ('מכולה' + (d.contSize ? ' ' + d.contSize : '')) : 'חלקי';
   const date = d.confirmedAt?.toDate
     ? d.confirmedAt.toDate().toLocaleDateString('he-IL')
@@ -5850,7 +5850,7 @@ td:last-child{font-weight:600;text-align:left;}
       <div class="logo-sub">truckgo.co.il</div>
     </div>
     <div class="inv-right">
-      <div class="inv-num">${invNum}</div>
+      <div class="inv-num">מספר קבלה: ${invNum}</div>
       <div class="inv-date">תאריך הנפקה: ${date}</div>
     </div>
   </div>
@@ -5879,8 +5879,7 @@ td:last-child{font-weight:600;text-align:left;}
     <div class="pay-row"><span style="color:#64748b;">שירות הובלה</span><span style="font-weight:600;">₪${amt.toLocaleString()}</span></div>
     <div class="pay-row"><span style="color:#64748b;">עמלת פלטפורמה (1%)</span><span style="font-weight:600;">₪${fee.toLocaleString()}</span></div>
     <div class="pay-divider"></div>
-    <div class="total-row"><span>סה"כ לתשלום</span><span class="total-amt">₪${brokerPays.toLocaleString()}</span></div>
-    <div class="vat">כולל מע"מ</div>
+    <div class="total-row"><span>סה"כ שולם</span><span class="total-amt">₪${brokerPays.toLocaleString()}</span></div>
   </div>
   <div class="footer">TruckGo — פלטפורמת תיווך בלבד. אינה נושאת באחריות על ביצוע ההובלה.</div>
 </div>
@@ -5894,7 +5893,7 @@ td:last-child{font-weight:600;text-align:left;}
     body: JSON.stringify({
       shipId: d.id,
       to: brokerEmail,
-      subject: `חשבונית ${invNum} מ-TruckGo`,
+      subject: `קבלה ${invNum} מ-TruckGo`,
       invoiceHtml
     })
   });
@@ -6097,14 +6096,14 @@ const ESCROW_LABEL = {
 };
 
 // טען מסך תשלומים לפי תפקיד
-// ── חשבוניות ────────────────────────────────────────
+// ── קבלות ────────────────────────────────────────
 function generateInvoiceNumber(shipId) {
   const num = (shipId || '').slice(-6).toUpperCase();
-  return 'INV-' + num;
+  return num;
 }
 
 window.openInvoiceById = async function(shipId) {
-  document.getElementById('invoice-content').innerHTML = '<div style="text-align:center;padding:30px;color:#94a3b8;">טוען חשבונית...</div>';
+  document.getElementById('invoice-content').innerHTML = '<div style="text-align:center;padding:30px;color:#94a3b8;">טוען קבלה...</div>';
   document.getElementById('invoice-modal').style.display = 'flex';
   try {
     const snap = await getDoc(doc(db, 'shipments', shipId));
@@ -6112,12 +6111,12 @@ window.openInvoiceById = async function(shipId) {
     const d = { id: snap.id, ...snap.data() };
     openInvoiceModal(d);
   } catch(e) {
-    document.getElementById('invoice-content').innerHTML = 'שגיאה בטעינת החשבונית';
+    document.getElementById('invoice-content').innerHTML = 'שגיאה בטעינת הקבלה';
   }
 };
 
 window.openInvoiceModal = async function(d) {
-  document.getElementById('invoice-content').innerHTML = '<div style="text-align:center;padding:30px;color:#94a3b8;">טוען חשבונית...</div>';
+  document.getElementById('invoice-content').innerHTML = '<div style="text-align:center;padding:30px;color:#94a3b8;">טוען קבלה...</div>';
   document.getElementById('invoice-modal').style.display = 'flex';
 
   // שלוף ת"ז / ח.פ של העמיל מ-Firestore
@@ -6138,7 +6137,7 @@ window.openInvoiceModal = async function(d) {
   const brokerPays = Math.round(amt * 1.01);
   const fee        = Math.round(amt * 0.01);
   const orderNum   = d.orderNumber || '—';
-  const invNum     = 'INV-' + orderNum.replace(/[^A-Z0-9]/gi,'');
+  const invNum     = orderNum.replace(/[^A-Z0-9]/gi,'');
   const date       = d.confirmedAt?.toDate
     ? d.confirmedAt.toDate().toLocaleDateString('he-IL')
     : (d.confirmedAt?.seconds ? new Date(d.confirmedAt.seconds*1000).toLocaleDateString('he-IL') : new Date().toLocaleDateString('he-IL'));
@@ -6153,7 +6152,7 @@ window.openInvoiceModal = async function(d) {
       <!-- כותרת -->
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
         <div style="text-align:left;">
-          <div style="font-size:13px;font-weight:700;color:#334155;">${invNum}</div>
+          <div style="font-size:13px;font-weight:700;color:#334155;">מספר קבלה: ${invNum}</div>
           <div style="font-size:12px;color:#64748b;">תאריך הנפקה: ${date}</div>
         </div>
         <div style="text-align:right;">
@@ -6200,8 +6199,7 @@ window.openInvoiceModal = async function(d) {
         <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;"><span style="color:#64748b;">שירות הובלה</span><span style="font-weight:600;">₪${amt.toLocaleString()}</span></div>
         <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;"><span style="color:#64748b;">עמלת פלטפורמה (1%)</span><span style="font-weight:600;">₪${fee.toLocaleString()}</span></div>
         <div style="height:1px;background:#cbd5e1;margin-bottom:8px;"></div>
-        <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:900;"><span>סה"כ לתשלום</span><span style="color:#1d4ed8;">₪${brokerPays.toLocaleString()}</span></div>
-        <div style="font-size:10px;color:#94a3b8;margin-top:4px;">כולל מע"מ</div>
+        <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:900;"><span>סה"כ שולם</span><span style="color:#1d4ed8;">₪${brokerPays.toLocaleString()}</span></div>
       </div>
 
       <div style="font-size:10px;color:#94a3b8;text-align:center;margin-top:4px;">
@@ -6223,7 +6221,7 @@ window.sendInvoiceByEmail = async function() {
   if (!data) return;
 
   const brokerEmail = data.shipment?.brokerEmail || '';
-  const email = prompt('כתובת מייל לשליחת החשבונית:', brokerEmail);
+  const email = prompt('כתובת מייל לשליחת הקבלה:', brokerEmail);
   if (!email) return;
 
   const btn = document.getElementById('send-email-btn');
@@ -6281,7 +6279,7 @@ td:last-child{font-weight:600;text-align:left;}
       <div class="logo-sub">truckgo.co.il</div>
     </div>
     <div class="inv-right">
-      <div class="inv-num">${data.invNum}</div>
+      <div class="inv-num">מספר קבלה: ${data.invNum}</div>
       <div class="inv-date">תאריך הנפקה: ${data.date}</div>
     </div>
   </div>
@@ -6310,8 +6308,7 @@ td:last-child{font-weight:600;text-align:left;}
     <div class="pay-row"><span style="color:#64748b;">שירות הובלה</span><span style="font-weight:600;">₪${amt.toLocaleString()}</span></div>
     <div class="pay-row"><span style="color:#64748b;">עמלת פלטפורמה (1%)</span><span style="font-weight:600;">₪${fee.toLocaleString()}</span></div>
     <div class="pay-divider"></div>
-    <div class="total-row"><span>סה"כ לתשלום</span><span class="total-amt">₪${brokerPays.toLocaleString()}</span></div>
-    <div class="vat">כולל מע"מ</div>
+    <div class="total-row"><span>סה"כ שולם</span><span class="total-amt">₪${brokerPays.toLocaleString()}</span></div>
   </div>
   <div class="footer">TruckGo — פלטפורמת תיווך בלבד. אינה נושאת באחריות על ביצוע ההובלה.</div>
 </div>
@@ -6326,7 +6323,7 @@ td:last-child{font-weight:600;text-align:left;}
       body: JSON.stringify({
         shipId: data.shipment?.id,
         to: email,
-        subject: `חשבונית ${data.invNum} מ-TruckGo`,
+        subject: `קבלה ${data.invNum} מ-TruckGo`,
         invoiceHtml
       })
     });
@@ -6378,7 +6375,7 @@ window.printInvoice = function() {
 <html dir="rtl" lang="he">
 <head>
 <meta charset="UTF-8">
-<title>חשבונית ${data.invNum}</title>
+<title>קבלה ${data.invNum}</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -6429,7 +6426,7 @@ td:last-child{font-weight:600;text-align:left;}
       <div class="logo-sub">truckgo.co.il</div>
     </div>
     <div class="inv-right">
-      <div class="inv-num">${data.invNum}</div>
+      <div class="inv-num">מספר קבלה: ${data.invNum}</div>
       <div class="inv-date">תאריך הנפקה: ${data.date}</div>
     </div>
   </div>
@@ -6449,8 +6446,7 @@ td:last-child{font-weight:600;text-align:left;}
     <div class="pay-row"><span class="pay-label">שירות הובלה</span><span class="pay-val">₪${amt.toLocaleString()}</span></div>
     <div class="pay-row"><span class="pay-label">עמלת פלטפורמה (1%)</span><span class="pay-val">₪${fee.toLocaleString()}</span></div>
     <div class="pay-divider"></div>
-    <div class="total-row"><span>סה"כ לתשלום</span><span class="total-amt">₪${brokerPays.toLocaleString()}</span></div>
-    <div class="vat">כולל מע"מ</div>
+    <div class="total-row"><span>סה"כ שולם</span><span class="total-amt">₪${brokerPays.toLocaleString()}</span></div>
   </div>
   <div class="footer">TruckGo — פלטפורמת תיווך בלבד. אינה נושאת באחריות על ביצוע ההובלה.</div>
 </div>
@@ -6639,7 +6635,7 @@ function renderPaymentCard(d, role) {
       ${(role === 'brk' && d.invoiceSent) ? `
       <div class="brow" style="margin-top:10px;">
         <button class="btn" onclick="openInvoiceById('${d.id}')" style="width:100%;background:#eff6ff;color:#1d4ed8;border:1.5px solid #bfdbfe;">
-          צפה בחשבונית
+          צפה בקבלה
         </button>
       </div>` : ''}
       ${buildTimeline(d)}
