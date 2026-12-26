@@ -672,7 +672,7 @@ textarea.fi{resize:vertical;}
         </div>
         <div style="font-size:24px;font-weight:800;color:#fff;margin-bottom:12px;font-family:'Heebo',sans-serif;">תשלום בטוח ומאובטח</div>
         <div style="font-size:15px;color:rgba(255,255,255,0.75);line-height:1.7;font-family:'Heebo',sans-serif;">
-          התשלום משוחרר רק לאחר<br/>אישור מסירה על ידי שני הצדדים.<br/>שקיפות מלאה בכל שלב.
+          התשלום מועבר לנהג רק לאחר<br/>אישור מסירה על ידי שני הצדדים.<br/>שקיפות מלאה בכל שלב.
         </div>
       </div>
 
@@ -1374,11 +1374,10 @@ textarea.fi{resize:vertical;}
   <!-- סיכום כספי -->
   <div class="scr-body">
   <div class="payh">
-    <div class="pl" id="pay-role-label">יתרה זמינה</div>
+    <div class="pl" id="pay-role-label">סה"כ הכנסות</div>
     <div class="pa" id="pay-balance">₪0</div>
     <div class="ps" id="pay-sub">טוען נתונים...</div>
     <div class="pbts" id="pay-btns-drv" style="display:none">
-      <button class="pbt pr" onclick="toast(' משיכה — בקרוב')"> משוך כסף</button>
       <button class="pbt ps2" onclick="exportPaymentsPDF()">ייצוא PDF</button>
     </div>
     <div id="pay-btns-brk" style="display:none;margin-top:10px;">
@@ -1388,9 +1387,9 @@ textarea.fi{resize:vertical;}
 
   <!-- כרטיסי סיכום -->
   <div class="sumrow" id="pay-summary">
-    <div class="scard"><div class="sv" id="pay-released" style="color:var(--green)">₪0</div><div class="sl">שוחרר</div></div>
-    <div class="scard"><div class="sv" id="pay-escrow" style="color:var(--amber)">₪0</div><div class="sl">נעול</div></div>
-    <div class="scard"><div class="sv" id="pay-pending" style="color:var(--muted)">₪0</div><div class="sl">ממתין</div></div>
+    <div class="scard"><div class="sv" id="pay-released" style="color:var(--green)">₪0</div><div class="sl">הושלמו</div></div>
+    <div class="scard"><div class="sv" id="pay-escrow" style="color:var(--amber)">₪0</div><div class="sl">פעילות</div></div>
+    <div class="scard"><div class="sv" id="pay-pending" style="color:var(--muted)">₪0</div><div class="sl">ממתינות</div></div>
   </div>
 
   <!-- סיכום חודשי ושנתי -->
@@ -1417,22 +1416,22 @@ textarea.fi{resize:vertical;}
       <div id="pay-total-fee" style="font-size:13px;font-weight:700;color:var(--accent);">₪0</div>
     </div>
     <div style="display:flex;justify-content:space-between;margin-top:4px;">
-      <div style="font-size:12px;color:var(--muted);">סה״כ נטו</div>
+      <div style="font-size:12px;color:var(--muted);" id="pay-total-net-l">סה״כ נטו</div>
       <div id="pay-total-net" style="font-size:13px;font-weight:700;color:var(--green);">₪0</div>
     </div>
   </div>
 
-  <!-- הסבר Escrow -->
+  <!-- הסבר על התשלום -->
   <div style="margin:0 16px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:12px;color:var(--muted);line-height:1.7;">
-    <strong style="color:var(--text)">מערכת תשלום מוגן (Escrow)</strong><br>
-    הכסף נעול באפליקציה עד שהנהג מאשר מסירה והעמיל מאשר קבלה. רק אז הכסף משוחרר לנהג.
+    <strong style="color:var(--text)">איך עובד התשלום</strong><br>
+    עמיל המכס מעביר את התשלום ל-TruckGo בהעברה בנקאית. אחרי שהנהג מאשר מסירה והעמיל מאשר קבלה, TruckGo מעבירה למוביל את חלקו לחשבון הבנק.
   </div>
 
   <!-- סינון לפי סטטוס -->
   <div style="padding:0 16px 12px;">
     <div style="display:flex;gap:6px;flex-wrap:wrap;">
       <button onclick="filterPayments('all')"       id="pf-all"       class="sch-stbtn on">הכל</button>
-      <button onclick="filterPayments('confirmed')" id="pf-confirmed" class="sch-stbtn">שוחרר</button>
+      <button onclick="filterPayments('confirmed')" id="pf-confirmed" class="sch-stbtn">הושלם</button>
       <button onclick="filterPayments('accepted')"  id="pf-accepted"  class="sch-stbtn">פעיל</button>
       <button onclick="filterPayments('delivered')" id="pf-delivered" class="sch-stbtn">נמסר</button>
       <button onclick="filterPayments('pending')"   id="pf-pending"   class="sch-stbtn">ממתין</button>
@@ -1660,10 +1659,9 @@ textarea.fi{resize:vertical;}
       </div>
     </div>
     <div class="srow">
-      <div class="si2"><div class="si2v">4.9</div><div class="si2l">דירוג</div></div>
-      <div class="si2"><div class="si2v">0</div><div class="si2l">הובלות</div></div>
-      <div class="si2"><div class="si2v">100%</div><div class="si2l">אמינות</div></div>
-      <div class="si2"><div class="si2v">0</div><div class="si2l">₪ הרוויח</div></div>
+      <div class="si2"><div class="si2v">—</div><div class="si2l">דירוג</div></div>
+      <div class="si2"><div class="si2v" id="p-cnt-trips">0</div><div class="si2l">הובלות שהושלמו</div></div>
+      <div class="si2"><div class="si2v" id="p-cnt-sum">₪0</div><div class="si2l" id="p-cnt-sum-l">סה"כ הכנסות</div></div>
     </div>
   </div>
 
@@ -1851,7 +1849,7 @@ function buildTimeline(d) {
   if (d.createdAt)   events.push({ label: 'הזמנה פורסמה על ידי עמיל המכס', ts: d.createdAt, color: '#6366f1' });
   if (d.acceptedAt)  events.push({ label: 'הובלה אושרה על ידי נהג / חברת הובלה', ts: d.acceptedAt, color: '#10b981' });
   if (d.deliveredAt) events.push({ label: 'נהג אישר מסירה', ts: d.deliveredAt, color: '#f59e0b' });
-  if (d.confirmedAt) events.push({ label: 'עמיל המכס אישר קבלה ושחרר תשלום', ts: d.confirmedAt, color: '#10b981' });
+  if (d.confirmedAt) events.push({ label: 'עמיל המכס אישר קבלה', ts: d.confirmedAt, color: '#10b981' });
   if (events.length === 0) return '';
   const rows = events.map((e, i) => {
     const t = fmtTS(e.ts);
@@ -2083,11 +2081,16 @@ function toggleDrvOnline(){
   toast(drvOn?' מחובר — מקבל הצעות':' לא זמין');
 }
 
+// סכום לתצוגה: עמיל רואה תמיד כולל עמלה (+1%), נהג רואה תמיד נטו (-1%). הנתון השמור לא משתנה.
+window.amtFor = function(role, amount) {
+  return Math.round((Number(amount) || 0) * (role === 'brk' ? 1.01 : 0.99));
+};
+
 //  COUNTER OFFER 
 let cntCard='',cntVal='';
 function openCounter(card,price){
   cntCard=card; cntVal='';
-  document.getElementById('cnt-sub').textContent='המחיר שהעמיל מציע: ₪'+price.toLocaleString()+' — הזן את הסכום שתרצה לקבל';
+  document.getElementById('cnt-sub').textContent='ההצעה הנוכחית, לאחר עמלה: ₪'+amtFor('drv',price).toLocaleString()+' — הזן את הסכום שתרצה לקבל';
   updCnt();
   openSheet('cnt-sh');
 }
@@ -2298,7 +2301,7 @@ window._schStatus = 'all';
 window.goSearch = function() {
   const role = window.selectedRole;
   // הצג ניווט נכון
-  document.getElementById('sch-bnav-drv').style.display = (role === 'drv') ? 'flex' : 'none';
+  document.getElementById('sch-bnav-drv').style.display = (role === 'drv' || role === 'cmp') ? 'flex' : 'none';
   document.getElementById('sch-bnav-brk').style.display = (role === 'brk') ? 'flex' : 'none';
   // עדכן תווית "שם" לפי תפקיד
   const lbl = document.getElementById('sch-person-label');
@@ -2362,7 +2365,7 @@ window.runSearch = async function() {
       if (toVal     && !(d.to   || '').toLowerCase().includes(toVal))     return false;
       if (weightMin && (d.weight || 0) < weightMin)                       return false;
       if (qtyVal    && (d.qty    || 0) < qtyVal)                          return false;
-      const amt = d.finalAmount || d.amount || 0;
+      const amt = amtFor(role, d.finalAmount || d.amount);
       if (priceMin  && amt < priceMin)  return false;
       if (priceMax  && amt > priceMax)  return false;
       if (statusFilter !== 'all' && d.status !== statusFilter) return false;
@@ -3025,7 +3028,7 @@ window._fbDoAccept = async function(slotStr) {
     });
     if(waitEl) waitEl.classList.remove('on');
     showOv('drv-succ', 'נשלח לעמיל!',
-      'טווח: ' + slotStr + '\n₪' + p.amt.toLocaleString() + '\nממתין לאישור עמיל המכס');
+      'טווח: ' + slotStr + '\n₪' + amtFor('drv', p.amt).toLocaleString() + ' לאחר עמלה' + '\nממתין לאישור עמיל המכס');
   } catch(e) {
     console.error('_fbDoAccept error:', e);
     if(waitEl) waitEl.classList.remove('on');
@@ -3300,7 +3303,7 @@ function addNotifBadge(n) {
     // פעמון
   });
   // עדכן פעמון בדף נהג
-  const bell = document.querySelector('#s-driver .ic');
+  const bell = document.getElementById('drv-bell');
   if (bell) {
     bell.style.position = 'relative';
     let badge = bell.querySelector('.notif-badge');
@@ -3327,7 +3330,10 @@ function startDriverRealtime(uid) {
   // ללא orderBy - מיון בצד הלקוח, נמנע שגיאת composite index
   const q = query(collection(db, 'shipments'), where('status', '==', 'pending'));
 
+  let firstLoad = true; // בטעינה ובכל רענון — ההובלות שכבר קיימות אינן התראה חדשה
   _unsubDriverOrders = onSnapshot(q, { includeMetadataChanges: false }, (snapshot) => {
+    const isFirst = firstLoad;
+    firstLoad = false;
     const container = document.getElementById('drv-offers-list');
     if (!container) return;
 
@@ -3416,14 +3422,16 @@ function startDriverRealtime(uid) {
         </div>`;
     }).join('');
 
-    // הודע על הזמנות חדשות (לא בטעינה ראשונה)
+    // הודע על הזמנות חדשות (לא בטעינה ראשונה), ורק על הובלות שמיועדות לנהג הזה
+    if (isFirst) return;
+    const visibleIds = new Set(docs.map(x => x.id));
     snapshot.docChanges().forEach(change => {
-      if (change.type === 'added' && !snapshot.metadata.hasPendingWrites) {
+      if (change.type === 'added' && visibleIds.has(change.doc.id) && !snapshot.metadata.hasPendingWrites) {
         const d = change.doc.data();
         const from = d.from || '—';
         const to   = d.to   || '—';
         const amt  = d.amount || 0;
-        showPushNotification('🚛 הזמנה חדשה!', `${from} ← ${to}  •  ₪${amt.toLocaleString()}`, 'new-order-' + change.doc.id);
+        showPushNotification('🚛 הזמנה חדשה!', `${from} ← ${to}  •  ₪${amtFor('drv', amt).toLocaleString()}`, 'new-order-' + change.doc.id);
         addNotifBadge(1);
       }
     });
@@ -3473,6 +3481,15 @@ window.drvTab = function(tab) {
 };
 
 // ── ההובלות שלי (real-time) ──────────────────────────
+// מונים בפרופיל — רק הובלות שהושלמו. נהג: נטו אחרי עמלה. עמיל: כולל עמלה.
+function setProfileStats(doneShipments, role, label) {
+  const sum = doneShipments.reduce((s, d) => s + amtFor(role, d.finalAmount || d.amount), 0);
+  const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+  set('p-cnt-trips', doneShipments.length);
+  set('p-cnt-sum', '₪' + sum.toLocaleString());
+  set('p-cnt-sum-l', label);
+}
+
 function startMyOrdersRealtime(uid) {
   if (_unsubMyOrders) { _unsubMyOrders(); _unsubMyOrders = null; }
   if (window._myOrdersCounterUnsubs) { window._myOrdersCounterUnsubs.forEach(fn => fn()); window._myOrdersCounterUnsubs = []; }
@@ -3500,8 +3517,9 @@ function startMyOrdersRealtime(uid) {
         const dt = d.deliveredAt?.toDate ? d.deliveredAt.toDate() : (d.confirmedAt?.toDate ? d.confirmedAt.toDate() : null);
         return dt && dt.toISOString().slice(0,10) === todayStr;
       });
-    const todayEarn = todayDone.reduce((s, d) => s + (d.finalAmount || d.amount || 0), 0);
+    const todayEarn = todayDone.reduce((s, d) => s + amtFor('drv', d.finalAmount || d.amount), 0);
     const totalTrips = done.length;
+    setProfileStats(done, 'drv', 'סה"כ הכנסות');
     const el = id => document.getElementById(id);
     if (el('drv-cnt-earn'))  el('drv-cnt-earn').textContent  = '₪' + todayEarn.toLocaleString();
     if (el('drv-cnt-trips')) el('drv-cnt-trips').textContent = todayDone.length;
@@ -3628,7 +3646,7 @@ function startMyOrdersRealtime(uid) {
               ${buildTimeline(d)}
               ${!isDelivered ? `<div class="brow"><button class="btn bgr" onclick="driverConfirmDelivery('${d.id}')">אשר מסירה</button></div>` : `
               <div style="background:var(--amber-bg);border:1px solid #fde68a;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13px;color:var(--amber);">
-                ממתין לאישור קבלה מהעמיל לשחרור תשלום
+                ממתין לאישור קבלה מהעמיל
               </div>`}
             </div>
           </div>`;
@@ -3685,9 +3703,9 @@ function startMyOrdersRealtime(uid) {
         const d = change.doc.data();
         const shipId = change.doc.id;
         if (d.status === 'accepted') {
-          showPushNotification('✅ אושרת!', `${esc(d.from)} ← ${esc(d.to)} • ₪${(d.finalAmount||0).toLocaleString()}`, 'mine-accepted-' + shipId);
+          showPushNotification('✅ אושרת!', `${esc(d.from)} ← ${esc(d.to)} • ₪${amtFor('drv', d.finalAmount).toLocaleString()}`, 'mine-accepted-' + shipId);
           addNotifBadge(1);
-          toast('ההובלה אושרה! ₪' + (d.finalAmount||0).toLocaleString());
+          toast('ההובלה אושרה! ₪' + amtFor('drv', d.finalAmount).toLocaleString());
           drvTab('mine');
         }
         // תשלום שוחרר — פתח מודל דירוג לנהג
@@ -3873,6 +3891,7 @@ function startBrokerRealtime(uid) {
     if (cAct)  cAct.textContent  = active.length;
     if (cPend) cPend.textContent = pending.length;
     if (cDone) cDone.textContent = done.length;
+    setProfileStats(done.filter(d => d.status === 'confirmed'), 'brk', 'סה"כ תשלומים');
 
     // עדכן רשימת ממתינות
     const pendList = document.getElementById('b-pend-list');
@@ -4025,10 +4044,10 @@ function startBrokerRealtime(uid) {
               ${buildTimeline(d)}
               ${isDelivered ? `
               <div style="background:var(--amber-bg);border:1px solid #fde68a;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13px;color:var(--amber);">
-                הנהג אישר מסירה — אשר קבלה לשחרור תשלום
+                הנהג אישר מסירה — אשר שהמשלוח התקבל
               </div>
               <div class="brow">
-                <button class="btn bgr" onclick="brokerConfirmReceipt('${d.id}')">אשר קבלה ושחרר תשלום</button>
+                <button class="btn bgr" onclick="brokerConfirmReceipt('${d.id}')">אשר קבלה</button>
               </div>` : ''}
             </div>
           </div>`;        }).join('');
@@ -4075,22 +4094,22 @@ function startBrokerRealtime(uid) {
       const from = d.from || '—';
       const to   = d.to   || '—';
       if (d.status === 'pending_approval') {
-        showPushNotification('🚛 נהג ביקש לבצע הובלה!', `${from} ← ${to}  •  ${esc(d.driverName)} • ₪${(d.proposedAmount||d.amount||0).toLocaleString()}`, 'approval-' + change.doc.id);
+        showPushNotification('🚛 נהג ביקש לבצע הובלה!', `${from} ← ${to}  •  ${esc(d.driverName)} • ₪${amtFor('brk', d.proposedAmount||d.amount).toLocaleString()}`, 'approval-' + change.doc.id);
         addNotifBadge(1);
         toast((d.driverName||'נהג') + ' ביקש לבצע הובלה — דרוש אישורך!');
       }
       if (d.status === 'accepted') {
-        showPushNotification('✅ נהג קיבל הזמנה!', `${from} ← ${to}  •  ${esc(d.driverName)} • ₪${(d.finalAmount||d.amount||0).toLocaleString()}`, 'accept-' + change.doc.id);
+        showPushNotification('✅ נהג קיבל הזמנה!', `${from} ← ${to}  •  ${esc(d.driverName)} • ₪${amtFor('brk', d.finalAmount||d.amount).toLocaleString()}`, 'accept-' + change.doc.id);
         addNotifBadge(1);
         toast((d.driverName||'נהג') + ' קיבל את ההזמנה!');
       }
       if (d.status === 'offer_sent') {
-        showPushNotification('💬 הצעה נגדית!', `${from} ← ${to}  •  ${esc(d.lastCounterDriverName)} מציע ₪${(d.lastCounterAmount||0).toLocaleString()}`, 'offer-' + change.doc.id);
+        showPushNotification('💬 הצעה נגדית!', `${from} ← ${to}  •  ${esc(d.lastCounterDriverName)} מציע ₪${amtFor('brk', d.lastCounterAmount).toLocaleString()}`, 'offer-' + change.doc.id);
         addNotifBadge(1);
-        toast('הצעה נגדית: ₪'+(d.lastCounterAmount||0).toLocaleString()+' מ-'+(d.lastCounterDriverName||'נהג'));
+        toast('הצעה נגדית: ₪'+amtFor('brk', d.lastCounterAmount).toLocaleString()+' מ-'+(d.lastCounterDriverName||'נהג'));
       }
       if (d.status === 'delivered') {
-        showPushNotification('📦 נהג אישר מסירה!', `${from} ← ${to}  — אשר קבלה לשחרור תשלום`, 'delivered-' + change.doc.id);
+        showPushNotification('📦 נהג אישר מסירה!', `${from} ← ${to}  — אשר שהמשלוח התקבל`, 'delivered-' + change.doc.id);
         addNotifBadge(1);
         toast((d.driverName||'נהג') + ' אישר מסירה — לחץ לאשר קבלה!');
       }
@@ -5892,7 +5911,7 @@ function loadProfile(d, user) {
       if (granted) { /* push enabled */ }
     });
 
-    if (d.role === 'drv') {
+    if (d.role === 'drv' || d.role === 'cmp') {
       startDriverRealtime(user.uid);
       startMyOrdersRealtime(user.uid);
       startPaymentsRealtime(user.uid, 'drv');
@@ -6059,9 +6078,9 @@ function setEl(id, val) {
 
 const ESCROW_LABEL = {
   pending:   { txt:'ממתין לנהג',     cls:'bam', icon:'' },
-  accepted:  { txt:'כסף נעול',    cls:'bam', icon:'' },
-  delivered: { txt:'ממתין לאישורך', cls:'bp2', icon:'' },
-  confirmed: { txt:'שוחרר',       cls:'bg',  icon:'' },
+  accepted:  { txt:'פעיל',    cls:'bam', icon:'' },
+  delivered: { txt:'ממתין לאישור קבלה', cls:'bp2', icon:'' },
+  confirmed: { txt:'הושלם',       cls:'bg',  icon:'' },
   cancelled: { txt:'בוטל',           cls:'br',  icon:'' },
 };
 
@@ -6445,12 +6464,13 @@ window.loadPaymentsScreen = async function() {
       }
     } catch(e) { role = 'drv'; }
   }
+  if (role === 'cmp') role = 'drv'; // חברת הובלה היא צד המוביל, כמו נהג
 
   // הצג bnav נכון
   document.getElementById('pay-bnav-drv').style.display = role === 'drv' ? 'flex' : 'none';
   document.getElementById('pay-bnav-brk').style.display = role === 'brk' ? 'flex' : 'none';
   document.getElementById('pay-btns-drv').style.display = role === 'drv' ? 'flex' : 'none';
-  document.getElementById('pay-role-label').textContent = role === 'drv' ? 'יתרה זמינה לנהג' : 'תקציב נעול / שוחרר';
+  document.getElementById('pay-role-label').textContent = role === 'drv' ? 'סה"כ הכנסות מהובלות שהושלמו' : 'סה"כ בהובלות פעילות';
 
   const list = document.getElementById('pay-list');
   list.innerHTML = '<div style="text-align:center;color:var(--muted);padding:40px 0;">טוען...</div>';
@@ -6476,7 +6496,7 @@ window.loadPaymentsScreen = async function() {
     // חישוב סיכומים
     let released = 0, escrow = 0, pending = 0;
     docs.forEach(d => {
-      const amt = d.finalAmount || d.amount || 0;
+      const amt = amtFor(role, d.finalAmount || d.amount);
       if (d.status === 'confirmed') released += amt;
       else if (d.status === 'accepted' || d.status === 'delivered') escrow += amt;
       else if (d.status === 'pending') pending += amt;
@@ -6490,11 +6510,10 @@ window.loadPaymentsScreen = async function() {
 
     docs.forEach(d => {
       if (d.status !== 'confirmed') return;
-      const amt = d.finalAmount || d.amount || 0;
-      const net = Math.round(amt * 0.99);
-      const fee = amt - net;
-      totalFee += fee;
-      totalNet += net;
+      const gross = d.finalAmount || d.amount || 0;
+      const amt = amtFor(role, gross); // הסכום הסופי לפי התפקיד
+      totalFee += Math.abs(amt - gross);
+      totalNet += amt;
       const dt = d.confirmedAt?.toDate ? d.confirmedAt.toDate() : (d.createdAt?.toDate ? d.createdAt.toDate() : null);
       if (dt) {
         if (dt.getFullYear() === thisYear) { yearTotal += amt; yearCount++; }
@@ -6511,7 +6530,8 @@ window.loadPaymentsScreen = async function() {
     setEl('pay-month-count', monthCount + ' הובלות');
     setEl('pay-year', '₪' + yearTotal.toLocaleString());
     setEl('pay-year-count', yearCount + ' הובלות');
-    setEl('pay-total-fee', '-₪' + totalFee.toLocaleString());
+    setEl('pay-total-fee', (role === 'brk' ? '₪' : '-₪') + totalFee.toLocaleString());
+    setEl('pay-total-net-l', role === 'brk' ? 'סה״כ כולל עמלה' : 'סה״כ נטו');
     setEl('pay-total-net', '₪' + totalNet.toLocaleString());
 
     // כפתור ייצוא לפי תפקיד
@@ -6542,8 +6562,8 @@ function renderPaymentCard(d, role) {
   const st = ESCROW_LABEL[d.status] || ESCROW_LABEL.pending;
   const date = d.createdAt?.toDate ? d.createdAt.toDate().toLocaleDateString('he-IL') : '—';
   const amt = d.finalAmount || d.amount || 0;
-  const net = Math.round(amt * 0.99);
-  const fee = amt - net;
+  const net = amtFor(role, amt);
+  const fee = Math.abs(amt - net);
   const isDelivered = d.status === 'delivered';
   const isConfirmed = d.status === 'confirmed';
 
@@ -6552,12 +6572,12 @@ function renderPaymentCard(d, role) {
     actions = `<div class="brow"><button class="btn bgr" onclick="driverConfirmDelivery('${d.id}')"> אשר מסירה</button></div>`;
   }
   if (role === 'brk' && d.status === 'delivered') {
-    actions = `<div class="brow"><button class="btn bgr" onclick="brokerConfirmReceipt('${d.id}')">אשר קבלה ושחרר תשלום</button></div>`;
+    actions = `<div class="brow"><button class="btn bgr" onclick="brokerConfirmReceipt('${d.id}')">אשר קבלה</button></div>`;
   }
 
   const escrowBar = (d.status === 'accepted' || d.status === 'delivered') ? `
     <div style="background:var(--amber-bg);border:1px solid #fde68a;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13px;color:var(--amber);">
-      הכסף נעול באפליקציה — ${isDelivered ? 'ממתין לאישור קבלה מהעמיל' : 'ממתין לאישור מסירה'}
+      ${isDelivered ? 'ממתין לאישור קבלה מהעמיל' : 'ממתין לאישור מסירה'}
     </div>` : '';
 
   return `
@@ -6593,9 +6613,9 @@ function renderPaymentCard(d, role) {
         <div class="dc"><div class="dcl">נדרש רמפית</div><div class="dcv">${d.needRamp?'כן':'לא'}</div></div>
         <div class="dc"><div class="dcl">עמיל מכס</div><div class="dcv">${esc(d.brokerName||'—')}</div></div>
         <div class="dc"><div class="dcl">נהג</div><div class="dcv">${esc(d.driverName||'—')}</div></div>
-        <div class="dc"><div class="dcl">ברוטו</div><div class="dcv">₪${amt.toLocaleString()}</div></div>
-        <div class="dc"><div class="dcl">עמלה (1%)</div><div class="dcv" style="color:var(--accent)">-₪${fee.toLocaleString()}</div></div>
-        <div class="dc"><div class="dcl">נטו לנהג</div><div class="dcv" style="color:var(--green)">₪${net.toLocaleString()}</div></div>
+        <div class="dc"><div class="dcl">מחיר ההובלה</div><div class="dcv">₪${amt.toLocaleString()}</div></div>
+        <div class="dc"><div class="dcl">עמלה (1%)</div><div class="dcv" style="color:var(--accent)">${role==='brk'?'+':'-'}₪${fee.toLocaleString()}</div></div>
+        <div class="dc"><div class="dcl">${role==='brk'?'סה"כ לתשלום':'נטו לנהג'}</div><div class="dcv" style="color:var(--green)">₪${net.toLocaleString()}</div></div>
         <div class="dc"><div class="dcl">סטטוס</div><div class="dcv">${st.txt}</div></div>
       </div>
       ${actions}
@@ -6639,24 +6659,26 @@ window.exportPaymentsPDF = function() {
   const role = window._payRole || 'drv';
   if (docs.length === 0) { toast('אין נתונים לייצוא'); return; }
 
-  const statusMap = { pending:'ממתין', accepted:'פעיל', delivered:'נמסר', confirmed:'שוחרר', cancelled:'בוטל' };
+  const statusMap = { pending:'ממתין', accepted:'פעיל', delivered:'נמסר', confirmed:'הושלם', cancelled:'בוטל' };
   const today = new Date().toLocaleDateString('he-IL');
-  const roleLabel = role === 'drv' ? 'נהג' : 'עמיל מכס';
+  const roleLabel = role === 'drv' ? (window.selectedRole === 'cmp' ? 'חברת הובלה' : 'נהג') : 'עמיל מכס';
 
   let totalGross = 0, totalFee = 0, totalNet = 0;
   docs.forEach(d => {
     if (d.status === 'confirmed') {
       const amt = d.finalAmount || d.amount || 0;
       totalGross += amt;
-      totalFee += amt - Math.round(amt * 0.99);
-      totalNet += Math.round(amt * 0.99);
+      totalFee += Math.abs(amt - amtFor(role, amt));
+      totalNet += amtFor(role, amt);
     }
   });
 
+  const sign = role === 'brk' ? '+' : '-';
+  const finalLabel = role === 'brk' ? 'סה"כ כולל עמלה' : 'סה"כ נטו';
   const rows = docs.map((d, i) => {
     const amt = d.finalAmount || d.amount || 0;
-    const net = Math.round(amt * 0.99);
-    const fee = amt - net;
+    const net = amtFor(role, amt);
+    const fee = Math.abs(amt - net);
     const date = d.createdAt?.toDate ? d.createdAt.toDate().toLocaleDateString('he-IL') : '—';
     const other = role === 'drv' ? (d.brokerName||'—') : (d.driverName||'—');
     const st = statusMap[d.status] || d.status;
@@ -6664,7 +6686,7 @@ window.exportPaymentsPDF = function() {
     return `<tr style="background:${i%2===0?'#f9fafb':'#fff'}">
       <td>${date}</td><td>${esc(d.from||'—')} ← ${esc(d.to||'—')}</td><td>${esc(other)}</td>
       <td style="text-align:left">₪${amt.toLocaleString()}</td>
-      <td style="text-align:left;color:#dc2626">-₪${fee.toLocaleString()}</td>
+      <td style="text-align:left;color:#dc2626">${sign}₪${fee.toLocaleString()}</td>
       <td style="text-align:left;color:#16a34a;font-weight:700">₪${net.toLocaleString()}</td>
       <td style="color:${stColor};font-weight:700">${st}</td>
     </tr>`;
@@ -6699,14 +6721,14 @@ window.exportPaymentsPDF = function() {
   </div>
 </div>
 <div class="summary">
-  <div class="scard"><div class="val">₪${totalGross.toLocaleString()}</div><div class="lbl">סה"כ ברוטו</div></div>
-  <div class="scard"><div class="val" style="color:#1d4ed8">-₪${totalFee.toLocaleString()}</div><div class="lbl">עמלות פלטפורמה 1%</div></div>
-  <div class="scard"><div class="val" style="color:#16a34a">₪${totalNet.toLocaleString()}</div><div class="lbl">סה"כ נטו</div></div>
+  <div class="scard"><div class="val">₪${totalGross.toLocaleString()}</div><div class="lbl">סה"כ מחיר הובלות</div></div>
+  <div class="scard"><div class="val" style="color:#1d4ed8">${sign}₪${totalFee.toLocaleString()}</div><div class="lbl">עמלות פלטפורמה 1%</div></div>
+  <div class="scard"><div class="val" style="color:#16a34a">₪${totalNet.toLocaleString()}</div><div class="lbl">${finalLabel}</div></div>
 </div>
 <table>
   <thead><tr>
     <th>תאריך</th><th>מסלול</th><th>${role==='drv'?'עמיל':'נהג'}</th>
-    <th>ברוטו</th><th>עמלה</th><th>נטו</th><th>סטטוס</th>
+    <th>מחיר</th><th>עמלה</th><th>${role==='brk'?'כולל עמלה':'נטו'}</th><th>סטטוס</th>
   </tr></thead>
   <tbody>${rows}</tbody>
 </table>
@@ -6732,7 +6754,7 @@ function renderDemoPayments(role) {
 // נהג מאשר מסירה
 // עמיל מאשר קבלה ומשחרר תשלום
 window.brokerConfirmReceipt = async function(shipId) {
-  if (!confirm('לאשר קבלת המשלוח ולשחרר את התשלום לנהג?')) return;
+  if (!confirm('לאשר שהמשלוח התקבל? אחרי האישור TruckGo תעביר את התשלום לנהג.')) return;
   try {
     // קבל פרטי ההובלה קודם
     const shipSnap = await getDoc(doc(db, 'shipments', shipId));
@@ -6746,7 +6768,7 @@ window.brokerConfirmReceipt = async function(shipId) {
       status: 'confirmed',
       confirmedAt: serverTimestamp()
     });
-    toast('תשלום שוחרר לנהג בהצלחה!');
+    toast('הקבלה אושרה, תודה!');
     loadPaymentsScreen();
     // פתח מודל דירוג
     if (shipData.driverUid && shipData.driverName) {
@@ -6847,7 +6869,7 @@ window.driverConfirmDelivery = async function(shipId) {
       status: 'delivered',
       deliveredAt: serverTimestamp(),
     });
-    toast('מסירה אושרה! ממתין לאישור עמיל לשחרור תשלום');
+    toast('מסירה אושרה! ממתין לאישור קבלה מהעמיל');
     // בדוק אם לנהג יש פרטי בנק — אם לא, הצג בקשה להוסיף
     try {
       const userSnap = await getDoc(doc(db, 'users', auth.currentUser.uid));
@@ -6898,7 +6920,7 @@ window.loadBankDetails = async function() {
 
 // ── עמיל: אשר נהג שביקש הובלה רגילה (pending_approval) ──
 window.brokerApproveDriver = async function(shipId, driverUid, driverName, driverPhone, amt, slot) {
-  if(!confirm('לאשר את ' + driverName + ' על ₪' + Number(amt).toLocaleString() + '?')) return;
+  if(!confirm('לאשר את ' + driverName + ' על ₪' + amtFor('brk', amt).toLocaleString() + ' כולל עמלה?')) return;
   try {
     // קבל דירוג נהג עדכני
     let driverRatingAvg = 0, driverRatingCount = 0;
@@ -6920,7 +6942,7 @@ window.brokerApproveDriver = async function(shipId, driverUid, driverName, drive
       driverRatingAvg,
       driverRatingCount,
     });
-    document.getElementById('brk-succ-s').textContent = driverName+' יבצע את ההובלה!\n₪'+Number(amt).toLocaleString();
+    document.getElementById('brk-succ-s').textContent = driverName+' יבצע את ההובלה!\n₪'+amtFor('brk', amt).toLocaleString()+' כולל עמלה';
     fireOvCheck('brk-succ');document.getElementById('brk-succ').classList.add('on');
   } catch(e) { toast('שגיאה: '+e.message); }
 };
@@ -6992,7 +7014,7 @@ window.brokerAcceptOfferByKey = function(key) {
 
 // ── עמיל: אשר הצעה נגדית ─────────────────────────────
 window.brokerAcceptOffer = async function(shipId, offerId, driverUid, driverName, driverPhone, proposedAmt, slot) {
-  if(!confirm('לאשר את '+driverName+' על ₪'+Number(proposedAmt).toLocaleString()+'?')) return;
+  if(!confirm('לאשר את '+driverName+' על ₪'+amtFor('brk', proposedAmt).toLocaleString()+' כולל עמלה?')) return;
   try {
     const shipRef  = doc(db,'shipments',shipId);
     const offerRef = doc(db,'shipments',shipId,'counterOffers',offerId);
@@ -7008,7 +7030,7 @@ window.brokerAcceptOffer = async function(shipId, offerId, driverUid, driverName
       tx.update(offerRef, { status:'accepted' });
     });
     document.getElementById('counter-offers-modal').classList.remove('on');
-    document.getElementById('brk-succ-s').textContent = driverName+' יבצע את ההובלה!\n₪'+Number(proposedAmt).toLocaleString();
+    document.getElementById('brk-succ-s').textContent = driverName+' יבצע את ההובלה!\n₪'+amtFor('brk', proposedAmt).toLocaleString()+' כולל עמלה';
     fireOvCheck('brk-succ');document.getElementById('brk-succ').classList.add('on');
   } catch(e) { console.error(e); toast('שגיאה: '+e.message); if(window.Sentry) Sentry.captureException(e); }
 };
